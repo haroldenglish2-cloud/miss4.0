@@ -344,6 +344,11 @@
       '<div class="row wrap">' +
       (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.monthly ? '<a class="btn gold" href="' + esc(PAY_LINKS.monthly) + '" target="_blank" rel="noopener">Pay $12.99 a month (Cash App)</a>' : '<button class="btn gold" disabled>Monthly: link not set yet</button>') +
       (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.yearly ? '<a class="btn gold" href="' + esc(PAY_LINKS.yearly) + '" target="_blank" rel="noopener">Pay $99.99 a year (Cash App)</a>' : '<button class="btn gold" disabled>Yearly: link not set yet</button>') +
+      '</div>' +
+      '<p class="hint">Stripe (later): buttons stay off until Stripe is set up.</p>' +
+      '<div class="row wrap">' +
+      (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.stripeMonthly ? '<a class="btn" href="' + esc(PAY_LINKS.stripeMonthly) + '" target="_blank" rel="noopener">Pay monthly (Stripe)</a>' : '<button class="btn" disabled>Stripe monthly: not set up</button>') +
+      (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.stripeYearly ? '<a class="btn" href="' + esc(PAY_LINKS.stripeYearly) + '" target="_blank" rel="noopener">Pay yearly (Stripe)</a>' : '<button class="btn" disabled>Stripe yearly: not set up</button>') +
       '</div></div>';
     return head + profile + plans + role + backup + storage + handover;
   }
