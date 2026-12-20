@@ -265,16 +265,18 @@
   /* ---------- pages ---------- */
   function welcomeHTML() {
     var name = state.profile.name;
+    var PRIV = window.PRIVATE_PROFILE || {};
+    var ringSrc = state.profile.photo ? '' : (PRIV.banner ? PRIV.banner.mobile : PLACEHOLDER_PHOTO);
     return '<section class="welcome"><div class="curtain"></div><div class="stage">' +
-      '<p class="kicker">Presenting</p>' +
-      '<div class="photo-ring"><img alt="' + (state.profile.photo ? 'Photo' : 'PLACEHOLDER photo') + '"' +
-        (state.profile.photo ? ' data-fid="profile-photo"' : '') + ' src="' + PLACEHOLDER_PHOTO + '"></div>' +
+      (PRIV.congrats ? '<p class="congrats">' + esc(PRIV.congrats) + '</p>' : '<p class="kicker">Presenting</p>') +
+      '<div class="photo-ring"><img alt="' + (state.profile.photo ? 'Photo' : (ringSrc === PLACEHOLDER_PHOTO ? 'PLACEHOLDER photo' : 'Photo')) + '"' +
+        (state.profile.photo ? ' data-fid="profile-photo"' : '') + ' src="' + (ringSrc || PLACEHOLDER_PHOTO) + '"' + (ringSrc ? ' style="object-position:72% 30%"' : '') + '></div>' +
       (name ? '' : '<span class="ph-tag">PLACEHOLDER: add her name and photo in Settings</span>') +
       '<h1 class="name">' + esc(name || '[Her name]') + '</h1>' +
       '<div class="gpa-gold"><span class="gpa-num">' + esc(PROFILE.gpa) + '</span><span class="gpa-lbl">GPA</span></div>' +
       '<p class="gpa-sub">' + esc(state.profile.gpaDetail || '[GPA details: term / school, add in Settings]') + '</p>' +
       '<button class="btn gold big" data-act="enter">Enter my journey</button></div>' +
-      '<blockquote class="father">' + esc(state.profile.fatherMessage || '[Daddy\'s message: add it in Settings]') + '</blockquote></section>';
+      '<blockquote class="father">' + esc(state.profile.fatherMessage || PRIV.fatherMessage || '[Daddy\'s message: add it in Settings]') + '</blockquote></section>';
   }
   function homeHTML() {
     var today = new Date().toISOString().slice(0, 10);
@@ -302,6 +304,11 @@
     }
     var list = sortItems(visibleItems(sec.key), sec.sort || 'desc');
     var gpa = sec.key === 'achievements' ? gpaCardHTML() : '';
+    var PRIV = window.PRIVATE_PROFILE || {};
+    var banner = (sec.key === 'performances' && PRIV.banner) ?
+      '<div class="acting-banner"><picture><source media="(max-width: 700px)" srcset="' + PRIV.banner.mobile + '"><img src="' + PRIV.banner.desktop + '" alt="Acting and film: a cinematic rehearsal photo"></picture>' +
+      '<div class="acting-cap"><strong>Acting &amp; Film</strong><span>' + esc(sec.blurb) + '</span></div></div>' : '';
+    head = head + banner;
     var empty = '<div class="empty">Nothing here yet. Tap “+ Add” when you are ready. Fields stay empty until real content is added.</div>';
     return head + gpa + (list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : empty);
   }
