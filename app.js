@@ -334,7 +334,15 @@
     var storage = '<div class="panel"><h3>Storage</h3><p id="persist-state" class="hint">Checking…</p></div>';
     var handover = owner ? '<div class="panel"><h3>Ownership</h3><p class="hint">This app and its content belong to the owner. See HANDOFF.md in the project folder for the handover note.</p>' +
       '<button class="danger" data-act="wipe">Erase everything on this device</button></div>' : '';
-    return head + profile + role + backup + storage + handover;
+    var plans = '<div class="panel plans"><h3>Plans</h3>' +
+      '<p class="hint">Two free accounts are included: one for her and one for her sister.</p>' +
+      '<div class="plan-grid">' +
+      '<div class="plan"><strong>Free</strong><div class="price">$0</div><p>Two free accounts: her and her sister.</p></div>' +
+      '<div class="plan"><strong>Member</strong><div class="price">$12.99<span>/month</span></div><p>Everyone else. Or <b>$99.99/year</b> (about 36% less than monthly).</p></div>' +
+      '</div>' +
+      '<p class="hint">Billed monthly or yearly. Payment is not connected yet; the Subscribe button will turn on once a payment account is set up.</p>' +
+      '<button class="btn gold" disabled>Subscribe (payments not connected yet)</button></div>';
+    return head + profile + plans + role + backup + storage + handover;
   }
   function renderNav(route) {
     var owner = state.role === 'owner';
