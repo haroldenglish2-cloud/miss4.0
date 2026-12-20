@@ -21,7 +21,10 @@ const THEME = {
  * Empty = the Subscribe button stays off. */
 const PAY_LINKS = {
   monthly: '',  // Cash App link for $12.99/month
-  yearly: ''    // Cash App link for $99.99/year
+  yearly: '',   // Cash App link for $99.99/year
+  // Stripe placeholders: switched off until Stripe is set up. Payment links only, never keys.
+  stripeMonthly: '',
+  stripeYearly: ''
 };
 
 const PROFILE = {
