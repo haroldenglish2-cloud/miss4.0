@@ -1,0 +1,6 @@
+# Private: never publish these
+private/
+HANDOFF.md
+INSTALL.txt
+WALKTHROUGH.md
+.DS_Store
