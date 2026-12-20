@@ -340,7 +340,7 @@
       '<div class="plan"><strong>Free</strong><div class="price">$0</div><p>Two free accounts: her and her sister.</p></div>' +
       '<div class="plan"><strong>Member</strong><div class="price">$12.99<span>/month</span></div><p>Everyone else. Or <b>$99.99/year</b> (about 36% less than monthly).</p></div>' +
       '</div>' +
-      '<p class="hint">Billed monthly or yearly. Payment is by Cash App payment link. Buttons turn on once the links are set in config.js.</p>' +
+      '<p class="hint"><strong>Paid plans coming soon.</strong> Payment is not open yet. Billed monthly or yearly.</p>' +
       '<div class="row wrap">' +
       (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.monthly ? '<a class="btn gold" href="' + esc(PAY_LINKS.monthly) + '" target="_blank" rel="noopener">Pay $12.99 a month (Cash App)</a>' : '<button class="btn gold" disabled>Monthly: link not set yet</button>') +
       (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.yearly ? '<a class="btn gold" href="' + esc(PAY_LINKS.yearly) + '" target="_blank" rel="noopener">Pay $99.99 a year (Cash App)</a>' : '<button class="btn gold" disabled>Yearly: link not set yet</button>') +
