@@ -17,6 +17,13 @@ const THEME = {
 /* Instance profile. Name, photo, GPA details and Daddy's message are entered by the owner in Settings
  * and stored only on that device. The private message is NOT in this public code.
  * gpa is fixed for this copy. */
+/* Cash App payment links for paid members. Paste the two links here.
+ * Empty = the Subscribe button stays off. */
+const PAY_LINKS = {
+  monthly: '',  // Cash App link for $12.99/month
+  yearly: ''    // Cash App link for $99.99/year
+};
+
 const PROFILE = {
   gpa: '4.0',
   fatherName: 'Daddy'

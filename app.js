@@ -341,7 +341,10 @@
       '<div class="plan"><strong>Member</strong><div class="price">$12.99<span>/month</span></div><p>Everyone else. Or <b>$99.99/year</b> (about 36% less than monthly).</p></div>' +
       '</div>' +
       '<p class="hint">Billed monthly or yearly. Payment is not connected yet; the Subscribe button will turn on once a payment account is set up.</p>' +
-      '<button class="btn gold" disabled>Subscribe (payments not connected yet)</button></div>';
+      '<div class="row wrap">' +
+      (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.monthly ? '<a class="btn gold" href="' + esc(PAY_LINKS.monthly) + '" target="_blank" rel="noopener">Pay $12.99 a month (Cash App)</a>' : '<button class="btn gold" disabled>Monthly: link not set yet</button>') +
+      (typeof PAY_LINKS !== 'undefined' && PAY_LINKS.yearly ? '<a class="btn gold" href="' + esc(PAY_LINKS.yearly) + '" target="_blank" rel="noopener">Pay $99.99 a year (Cash App)</a>' : '<button class="btn gold" disabled>Yearly: link not set yet</button>') +
+      '</div></div>';
     return head + profile + plans + role + backup + storage + handover;
   }
   function renderNav(route) {
